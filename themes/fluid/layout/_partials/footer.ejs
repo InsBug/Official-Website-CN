@@ -1,4 +1,11 @@
 <div class="footer-inner">
+  <div class="footer-links">
+    <a href="<%= url_for('/about/') %>">关于我们</a>
+    <span aria-hidden="true"> · </span>
+    <a href="<%= url_for('/contact/') %>">联系我们</a>
+    <span aria-hidden="true"> · </span>
+    <a href="<%= url_for('/privacy/') %>">隐私政策</a>
+  </div>
   <% if (theme.footer.content) { %>
     <div class="footer-content">
       <%- theme.footer.content %>
