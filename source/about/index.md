@@ -56,4 +56,15 @@ comment: true
 - 安全咨询与顾问服务
 
 📧 **联系邮箱**：`repoog#gmail.com`  
-🌐 **官方网站**：`https://insbug.net`  
+🌐 **官方网站**：`https://insbug.net`
+
+## 📚 作者与代表成果
+
+本站文章标注具体作者，裴伟伟的文章涉及安全工程、产品测评与 AI 安全。可通过以下资料了解本站公开的工作与内容范围：
+
+- [研究与测评报告](/research/)
+- [大语言模型安全测评基准及编写团队](/llm-security-evaluation-benchmark-release/)
+- [安全工程实践](/practice/)
+- [内容与更正说明](/editorial/)
+
+文章纠错、研究交流及合作咨询：[repoog@gmail.com](mailto:repoog@gmail.com)。

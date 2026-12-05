@@ -15,8 +15,13 @@ var ogConfig = Object.assign({ image: ogImage && url_for(ogImage) }, theme.open_
 
 <head>
   <meta charset="UTF-8">
+  <% if (is_tag() || page.layout === 'tags' || page.layout === '404') { %>
+    <meta name="robots" content="noindex,follow">
+  <% } %>
+  <% if (is_post() && !page.encrypt && page.ads !== false) { %>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1006258420245145"
        crossorigin="anonymous"></script>
+  <% } %>
 
   <link rel="apple-touch-icon" sizes="76x76" href="<%= url_for(theme.apple_touch_icon) %>">
   <link rel="icon" href="<%= url_for(theme.favicon) %>">

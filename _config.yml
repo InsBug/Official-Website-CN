@@ -102,3 +102,8 @@ theme: fluid
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ''
+
+# 标签页保留导航用途，不提交至搜索站点地图。
+sitemap:
+  tags: false
+  categories: true

@@ -12,7 +12,7 @@ tags:
   - 大语言模型
 ---
 
-本文综合整理自 Depi 创始人 Roni 与资深安全研究员 JS0N Haddix 的发布在X平台的文章。
+本文综合整理自 Depi 创始人 Roni Carta 与资深安全研究员 Jason Haddix 的文章。文末提供两位作者公开发布的原文及相关研究，本文的历史类比与职业判断属于整理分析，不代表本站独立开展的就业调查或补丁实验。
 
 今年八月份的 DEF CON 大会刚结束不久，随着 AI 发展弥漫的职业焦虑就溢出了会场之外，AI 出现在了此次大会的演讲、CTF、工具、Village 和厂商展台的每个角落。于是，一种价值判断开始在会场内外私下讨论：
 
@@ -111,3 +111,11 @@ Roni 和 JS0N Haddix 的文章都没有否认 AI 的冲击。他们只是拒绝�
 那些完全建立在重复执行已知方法上的工作，会被压缩，甚至消失。初级人才的成长路径也可能遭到破坏，一部分人将在转型中付出真实代价。但安全研究从来不只是发现一个 Bug，正如绘画不只是准确复制现实，国际象棋也不只是计算下一步。
 
 所以，AI 会不会让安全研究员失业？它只是又一次抬高了门槛。对安全从业者来说，真正危险的从来不是机器学会了昨天的方法，而是我们仍然把昨天的方法，当成自己的全部职业身份。
+
+## 参考资料与适用范围
+
+- [Roni Carta：security researchers are doomed.](https://www.linkedin.com/pulse/security-researchers-doomed-roni-carta-1roze)（2026 年 8 月 13 日）
+- [Jason Haddix：An Essay: DEF CON Is Dead and Security Is Cooked… Or Is It?](https://www.linkedin.com/pulse/essay-def-con-dead-security-cooked-jason-haddix-zscfc)（2026 年 8 月 14 日）
+- [1Password / Off-by-1 Labs：AI 生成补丁研究及后续更新](https://1password.com/blog/why-ai-generated-patches-still-require-human-review)
+
+补丁比例对应研究中的模型、样本与实验条件，不能外推为所有 AI 补丁的失败概率。研究页面已在原始发表后更新，阅读时应核对其最新方法说明。

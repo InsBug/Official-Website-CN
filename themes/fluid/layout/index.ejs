@@ -8,6 +8,25 @@ page.banner_mask_alpha = theme.index.banner_mask_alpha
 %>
 
 <h1 style="display: none"><%= config.title %></h1>
+<% if (!page.current || page.current === 1) { %>
+<section class="markdown-body mb-5" aria-label="研究与推荐阅读">
+  <h2>网络安全实践与 AI 安全探索</h2>
+  <p>洞源实验室分享软件安全研究、产品测评与安全工程实践。这里既有可下载的测评报告和基准，也有漏洞分析、论文解读与业务安全经验。</p>
+  <div class="row">
+    <div class="col-md-6"><h3>研究与测评</h3><p>查看测试方法、产品版本、结果与报告，了解结论成立的条件。</p><a href="<%= url_for('/research/') %>">浏览研究成果与报告 →</a></div>
+    <div class="col-md-6"><h3>安全实践</h3><p>从需求、设计、验证到发布，把安全能力带入产品和业务流程。</p><a href="<%= url_for('/practice/') %>">阅读安全工程实践 →</a></div>
+  </div>
+  <h3>推荐阅读</h3>
+  <ul>
+    <li><a href="<%= url_for('/static-source-code-security-scanner-evaluation-summary/') %>">静态代码安全扫描工具测评</a>：比较检测效果、扫描效率和工具适用条件。</li>
+    <li><a href="<%= url_for('/llm-security-evaluation-benchmark-release/') %>">大语言模型安全测评基准</a>：了解基准范围、编写团队与报告下载。</li>
+    <li><a href="<%= url_for('/xbow-intelligent-vulnerability-mining-construction/') %>">XBOW 智能漏洞挖掘的构建</a>：讨论发现、验证与自动化工程之间的关系。</li>
+    <li><a href="<%= url_for('/beyond-ai-security-security-business-partner/') %>">AI 安全之外，我想聊聊安全 BP</a>：从业务协作理解安全工作的价值。</li>
+  </ul>
+  <p><a href="<%= url_for('/about/') %>">关于作者与实验室</a> · <a href="<%= url_for('/editorial/') %>">内容与更正说明</a></p>
+</section>
+<h2 class="h4 mb-4">最新文章</h2>
+<% } %>
 <% page.posts.each(function (post) { %>
   <div class="row mx-auto index-card">
     <% var post_url = url_for(post.path), index_img = post.index_img || theme.post.default_index_img %>

@@ -14,7 +14,7 @@ var end_color = theme.tag.tagcloud.end_color || '#337ab7'
 %>
 
 <div class="text-center tagcloud">
-  <%- tagcloud({
+  <%- tagcloud(site.tags.filter(tag => tag.length > 1), {
     min_font: min_font,
     max_font: max_font,
     amount: 999,
