@@ -1,0 +1,18 @@
+<%
+const topic = site.data.topics[page.topic_key]
+page.subtitle = topic.title
+page.banner_img = page.banner_img || theme.index.banner_img
+page.banner_img_height = 32
+const posts = site.posts.toArray()
+const groups = topic.sections.map(section => ({title: section.title, posts: section.slugs.map(slug => posts.find(post => post.slug === slug)).filter(Boolean).sort((a,b) => b.date - a.date)}))
+%>
+<div class="journal topic-page">
+  <header class="journal-heading"><div><span class="journal-eyebrow">INSBUG / TOPICS</span><h1><%= topic.title %></h1><p><%= topic.intro %></p></div><span class="topic-count"><%= new Set(topic.sections.flatMap(s => s.slugs)).size %> 篇文章</span></header>
+  <nav class="topic-switcher" aria-label="全部主题"><% for(const [key, item] of Object.entries(site.data.topics)) { %><a href="<%= url_for('/' + key + '/') %>"<%- key === page.topic_key ? ' aria-current="page"' : '' %>><%= item.title %></a><% } %></nav>
+  <nav class="topic-nav" aria-label="专题章节"><% groups.forEach((group, i) => { %><a href="#topic-<%= i %>"><%= group.title %> <small><%= group.posts.length %></small></a><% }) %></nav>
+  <% groups.forEach((group, i) => { %>
+  <section class="topic-section" id="topic-<%= i %>"><h2><%= group.title %><span><%= group.posts.length %></span></h2>
+    <% for(const post of group.posts) { %><article class="topic-row"><time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY.MM.DD') %></time><h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3><span aria-hidden="true">↗</span></article><% } %>
+  </section><% }) %>
+  <p class="topic-note">测评与漏洞分析请结合文中版本、环境和研究日期阅读。<a href="<%= url_for('/editorial/') %>">内容与更正说明 →</a></p>
+</div>

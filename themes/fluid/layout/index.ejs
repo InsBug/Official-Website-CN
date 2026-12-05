@@ -1,85 +1,29 @@
 <%
-if (theme.index.slogan.enable) {
-  page.subtitle = theme.index.slogan.text || config.subtitle || ''
-}
+page.subtitle = '网络安全实践与 AI 安全探索'
 page.banner_img = theme.index.banner_img
-page.banner_img_height = theme.index.banner_img_height
+page.banner_img_height = 34
 page.banner_mask_alpha = theme.index.banner_mask_alpha
+const allPosts = site.posts.toArray()
 %>
-
-<h1 style="display: none"><%= config.title %></h1>
-<% if (!page.current || page.current === 1) { %>
-<section class="markdown-body mb-5" aria-label="研究与推荐阅读">
-  <h2>网络安全实践与 AI 安全探索</h2>
-  <p>洞源实验室分享软件安全研究、产品测评与安全工程实践。这里既有可下载的测评报告和基准，也有漏洞分析、论文解读与业务安全经验。</p>
-  <div class="row">
-    <div class="col-md-6"><h3>研究与测评</h3><p>查看测试方法、产品版本、结果与报告，了解结论成立的条件。</p><a href="<%= url_for('/research/') %>">浏览研究成果与报告 →</a></div>
-    <div class="col-md-6"><h3>安全实践</h3><p>从需求、设计、验证到发布，把安全能力带入产品和业务流程。</p><a href="<%= url_for('/practice/') %>">阅读安全工程实践 →</a></div>
+<div class="journal">
+  <div class="journal-heading"><div><span class="journal-eyebrow">INSBUG / FIELD NOTES</span><h1>技术、实践与思考</h1><p>记录软件安全研究、产品测评与 AI 时代的工程实践。</p></div><a class="journal-archive" href="<%= url_for('/archives/') %>">全部 <%= site.posts.length %> 篇文章 ↗</a></div>
+  <div class="journal-grid">
+    <section aria-label="最新文章">
+      <div class="journal-section-label">最新文章 <span>按发布时间排列</span></div>
+      <% page.posts.each(function(post) { const category = post.categories.toArray()[0]; %>
+      <article class="journal-post">
+        <div class="journal-meta"><time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY.MM.DD') %></time><% if(category) { %><a href="<%= url_for(category.path) %>"><%= category.name %></a><% } %></div>
+        <h2><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
+        <% if(!post.encrypt) { %><p><%= strip_html(post.description || post.excerpt || post.content || '').replace(/\s+/g, ' ').trim().substring(0, 125) %>…</p><% } %>
+        <a class="journal-read" href="<%= url_for(post.path) %>" aria-label="阅读：<%= post.title %>">阅读全文 <span aria-hidden="true">→</span></a>
+      </article>
+      <% }) %>
+      <%- partial('_partials/paginator') %>
+    </section>
+    <aside class="journal-sidebar" aria-label="专题与精选">
+      <section><h2>探索专题</h2><% for(const [key, topic] of Object.entries(site.data.topics)) { %><a class="journal-topic" href="<%= url_for('/' + key + '/') %>"><strong><%= topic.title %><span>↗</span></strong><small><%= topic.teaser %></small></a><% } %></section>
+      <section><h2>精选阅读</h2><% for(const slug of ['static-source-code-security-scanner-evaluation-summary', 'llm-security-evaluation-benchmark-release', 'xbow-intelligent-vulnerability-mining-construction', 'beyond-ai-security-security-business-partner']) { const post = allPosts.find(p => p.slug === slug); if(!post) continue; %><a class="journal-pick" href="<%= url_for(post.path) %>"><%= post.title %><span>→</span></a><% } %></section>
+      <section class="journal-about"><h2>洞源实验室</h2><p>从安全的本源出发，分享可核验的研究成果与真实的工程经验。</p><a href="<%= url_for('/about/') %>">关于我们 ↗</a></section>
+    </aside>
   </div>
-  <h3>推荐阅读</h3>
-  <ul>
-    <li><a href="<%= url_for('/static-source-code-security-scanner-evaluation-summary/') %>">静态代码安全扫描工具测评</a>：比较检测效果、扫描效率和工具适用条件。</li>
-    <li><a href="<%= url_for('/llm-security-evaluation-benchmark-release/') %>">大语言模型安全测评基准</a>：了解基准范围、编写团队与报告下载。</li>
-    <li><a href="<%= url_for('/xbow-intelligent-vulnerability-mining-construction/') %>">XBOW 智能漏洞挖掘的构建</a>：讨论发现、验证与自动化工程之间的关系。</li>
-    <li><a href="<%= url_for('/beyond-ai-security-security-business-partner/') %>">AI 安全之外，我想聊聊安全 BP</a>：从业务协作理解安全工作的价值。</li>
-  </ul>
-  <p><a href="<%= url_for('/about/') %>">关于作者与实验室</a> · <a href="<%= url_for('/editorial/') %>">内容与更正说明</a></p>
-</section>
-<h2 class="h4 mb-4">最新文章</h2>
-<% } %>
-<% page.posts.each(function (post) { %>
-  <div class="row mx-auto index-card">
-    <% var post_url = url_for(post.path), index_img = post.index_img || theme.post.default_index_img %>
-    <% if (index_img) { %>
-      <div class="col-12 col-md-4 m-auto index-img">
-        <a href="<%= post_url %>" target="<%- theme.index.post_url_target %>">
-          <img src="<%= url_for(index_img) %>" alt="<%= post.title %>">
-        </a>
-      </div>
-    <% } %>
-    <article class="col-12 col-md-<%= index_img ? '8' : '12' %> mx-auto index-info">
-      <h2 class="index-header">
-        <% if (theme.index.post_sticky && theme.index.post_sticky.enable && post.sticky > 0) { %>
-          <i class="index-pin <%= theme.index.post_sticky && theme.index.post_sticky.icon %>" title="Pin on top"></i>
-        <% } %>
-        <a href="<%= post_url %>" target="<%- theme.index.post_url_target %>">
-          <%= post.title %>
-        </a>
-      </h2>
-
-      <% var excerpt = post.description || post.excerpt || (theme.index.auto_excerpt.enable && !post.encrypt && post.content) %>
-      <a class="index-excerpt <%= index_img ? '' : 'index-excerpt__noimg' %>" href="<%= post_url %>" target="<%- theme.index.post_url_target %>">
-        <div>
-          <%- strip_html(excerpt).substring(0, 200).trim().replace(/\n/g, ' ') %>
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        <% if (theme.index.post_meta.date) { %>
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="<%= full_date(post.date, 'YYYY-MM-DD HH:mm') %>" pubdate>
-              <%- date(post.date, config.date_format) %>
-            </time>
-          </div>
-        <% } %>
-        <% if (theme.index.post_meta.category && post.categories.length > 0) { %>
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            <%- partial('_partials/category-chains', { categories: post.categories, limit: 1 }) %>
-          </div>
-        <% } %>
-        <% if (theme.index.post_meta.tag && post.tags.length > 0) { %>
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            <% post.tags.each(function(tag){ %>
-              <a href="<%= url_for(tag.path) %>">#<%- tag.name %></a>
-            <% }) %>
-          </div>
-        <% } %>
-      </div>
-    </article>
-  </div>
-<% }) %>
-
-<%- partial('_partials/paginator') %>
+</div>

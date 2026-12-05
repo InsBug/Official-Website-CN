@@ -239,6 +239,7 @@ custom_js:
 # 指定自定义 .css 文件路径，用法和 custom_js 相同
 # The usage is the same as custom_js
 custom_css:
+  - /css/editorial.css
 
 # 网页访问统计
 # Analysis of website visitors
@@ -329,11 +330,13 @@ navbar:
   # 导航栏菜单，可自行增减，key 用来关联 languages/*.yml，如不存在关联则显示 key 本身的值；icon 是 css class，可以省略；增加 name 可以强制显示指定名称
   # Navigation bar menu. `key` is used to associate languages/*.yml. If there is no association, the value of `key` itself will be displayed; if `icon` is a css class, it can be omitted; adding `name` can force the display of the specified name
   menu:
-    - { key: "home", link: "/", icon: "iconfont icon-home-fill" }
-    - { name: "研究与测评", link: "/research/", icon: "iconfont icon-archive-fill" }
-    - { name: "安全实践", link: "/practice/", icon: "iconfont icon-category-fill" }
-    - { name: "AI与安全", link: "/categories/AI安全/", icon: "iconfont icon-tags-fill" }
-    - { key: "about", link: "/about/", icon: "iconfont icon-user-fill" }
+    - { key: "home", link: "/" }
+    - { name: "AI与安全", link: "/ai/" }
+    - { name: "漏洞与事件", link: "/vulnerabilities/" }
+    - { name: "安全工程", link: "/practice/" }
+    - { name: "产品测评", link: "/research/" }
+    - { name: "管理与洞察", link: "/insights/" }
+    - { key: "about", link: "/about/" }
     # - { key: "links", link: "/links/", icon: "iconfont icon-link-fill" }
 
 # 搜索功能，基于 hexo-generator-search 插件，若已安装其他搜索插件请关闭此功能，以避免生成多余的索引文件
@@ -436,7 +439,7 @@ index:
   # 头图高度，屏幕百分比
   # Height ratio of banner image
   # Available: 0 - 100
-  banner_img_height: 100
+  banner_img_height: 34
 
   # 头图黑色蒙版的不透明度，available: 0 - 1.0，1 是完全不透明
   # Opacity of the banner mask, 1.0 is completely opaque

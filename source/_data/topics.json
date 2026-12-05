@@ -1,0 +1,167 @@
+{
+  "ai": {
+    "title": "AI与安全",
+    "intro": "理解模型与 Agent 的风险，检验 AI 在安全研究和软件开发中的实际能力。",
+    "sections": [
+      {
+        "title": "模型、协议与应用安全",
+        "slugs": [
+          "badseek-backdoor-llm-creation",
+          "large-language-model-security-what-kind-of-security",
+          "llm-applications-in-cybersecurity-overview",
+          "llm-security-evaluation-benchmark-release",
+          "model-context-protocol-mcp-principles-and-security-challenges"
+        ]
+      },
+      {
+        "title": "AI攻防与漏洞研究",
+        "slugs": [
+          "ai-pentesting-overrated-coding-agent-baselines",
+          "ai-red-team-rise-assessing-ai-agent-real-world-intrusion-capabilities",
+          "can-ai-replace-white-box-security-tools",
+          "can-ai-weaponize-cve-in-15-minutes",
+          "mythos-reshapes-security-work-beyond-vulnerability-discovery",
+          "xbow-intelligent-vulnerability-mining-construction"
+        ]
+      },
+      {
+        "title": "AI开发与职业观察",
+        "slugs": [
+          "ai-generated-code-pitfalls-ally-or-foe",
+          "architect-mindset-in-vibe-coding",
+          "will-ai-replace-security-jobs-after-defcon"
+        ]
+      }
+    ],
+    "teaser": "模型风险 · 智能攻防 · AI开发"
+  },
+  "vulnerabilities": {
+    "title": "漏洞与事件",
+    "intro": "从漏洞机制、利用条件与补丁分析出发，复盘真实安全事件及其影响。",
+    "teaser": "漏洞分析 · 实战复现 · 事件复盘",
+    "sections": [
+      {
+        "title": "漏洞原理与实战复现",
+        "slugs": [
+          "bluespy-bluetooth-eavesdropping-technical-reproduction",
+          "curl-heap-overflow-cve-2023-48545-analysis-report",
+          "docker-desktop-escape-vulnerability-cve-2025-9074-analysis-report",
+          "hutool-path-traversal-cve-2018-17297-analysis-report",
+          "ipv6-remote-code-execution-cve-2024-38063-analysis-report",
+          "keepass-memory-leak-master-password-vulnerability-analysis",
+          "mysql-jdbc-deserialization-cve-2017-3523-analysis-report",
+          "mysqldump-privilege-escalation-cve-2024-21096-analysis-report",
+          "next-framework-vulnerability-cve-2025-29927-overlooked-for-four-years",
+          "qq-tim-privilege-escalation-vulnerability-analysis",
+          "qt-weak-encryption-vulnerability-analysis",
+          "redos-principles-examples-and-mitigation",
+          "vulnerability-analysis-guide-open-source-deep-analysis-and-reproduction",
+          "winrar-rce-cve-2023-40477-analysis-report"
+        ]
+      },
+      {
+        "title": "供应链与安全事件",
+        "slugs": [
+          "3cx-desktop-app-supply-chain-attack-analysis",
+          "bignum-s3-bucket-hijack-attack",
+          "icbc-us-subsidiary-ransomware-incident-analysis",
+          "microsoft-blue-screen-epic-incident-analysis-and-insights",
+          "millions-of-github-repos-repojacking-attack",
+          "open-source-trust-crisis-material-theme-backdoor-incident",
+          "pypi-malicious-repo-fshec2-attack-analysis",
+          "watering-hole-attack-targeting-security-personnel",
+          "wechat-qr-code-crash-analysis"
+        ]
+      }
+    ]
+  },
+  "practice": {
+    "title": "安全工程",
+    "intro": "将安全控制融入研发、运营与供应链，建立可执行、可验证的工程流程。",
+    "teaser": "安全开发 · 自动化 · 运营治理",
+    "sections": [
+      {
+        "title": "安全开发与自动化",
+        "slugs": [
+          "arl-awvs-automated-vulnerability-scanning",
+          "rasp-technology-in-offensive-and-defensive-practice",
+          "sdlc-security-best-practices-security-design",
+          "sdlc-security-best-practices-security-education",
+          "sdlc-security-best-practices-security-implementation",
+          "sdlc-security-best-practices-security-release",
+          "sdlc-security-best-practices-security-requirements",
+          "sdlc-security-best-practices-security-verification",
+          "seven-security-issues-in-software-design"
+        ]
+      },
+      {
+        "title": "安全运营与供应链治理",
+        "slugs": [
+          "building-trusted-open-source-supply-chain-microsoft-oss-ssc-best-practices",
+          "cisa-cybersecurity-incident-response-handbook",
+          "enterprise-vulnerability-management-strategy",
+          "in-the-wild-vulnerability-incident-response-process",
+          "open-source-security-governance-challenges-from-top20-vulnerable-components",
+          "supply-chain-security-management-and-practice"
+        ]
+      }
+    ]
+  },
+  "research": {
+    "title": "产品测评",
+    "intro": "围绕测试环境、评价方法和实测数据，阅读产品测评报告与安全基准。",
+    "teaser": "工具测评 · 产品报告 · 安全基准",
+    "sections": [
+      {
+        "title": "代码安全工具测评",
+        "slugs": [
+          "static-source-code-security-scanner-evaluation-checkmarx",
+          "static-source-code-security-scanner-evaluation-fortify",
+          "static-source-code-security-scanner-evaluation-sonarqube",
+          "static-source-code-security-scanner-evaluation-summary"
+        ]
+      },
+      {
+        "title": "设备安全测评",
+        "slugs": [
+          "bluetooth-speakers-and-headphones-security-evaluation"
+        ]
+      },
+      {
+        "title": "AI安全测评基准",
+        "slugs": [
+          "llm-security-evaluation-benchmark-release"
+        ]
+      }
+    ]
+  },
+  "insights": {
+    "title": "管理与洞察",
+    "intro": "从业务、组织与行业视角，讨论安全投入、团队协作和技术管理中的取舍。",
+    "teaser": "业务安全 · 团队管理 · 行业观察",
+    "sections": [
+      {
+        "title": "业务协作与技术管理",
+        "slugs": [
+          "beyond-ai-security-security-business-partner",
+          "cio-insights-breaking-the-efficiency-ceiling-in-tech-management",
+          "differences-between-client-and-vendor-security",
+          "exploration-and-practice-of-enterprise-informationization",
+          "how-to-effectively-implement-security-products-in-enterprises",
+          "how-to-show-value-of-security-work-in-reports",
+          "insights-on-building-and-managing-technical-teams"
+        ]
+      },
+      {
+        "title": "行业观察与安全思考",
+        "slugs": [
+          "cybersecurity-expert-perspective-on-the-movie-all-in",
+          "does-passing-security-tests-mean-secure",
+          "importance-of-open-source-licenses-from-HTX-video",
+          "what-is-a-detailed-vulnerability-report",
+          "why-security-vendors-face-challenges"
+        ]
+      }
+    ]
+  }
+}
