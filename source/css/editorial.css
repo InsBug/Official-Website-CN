@@ -11,7 +11,7 @@
 .topic-switcher{display:flex;flex-wrap:wrap;gap:20px;border-bottom:1px solid var(--journal-line);padding-bottom:16px;margin-bottom:24px;font-size:13px}.topic-switcher a[aria-current="page"]{color:#428b9e;font-weight:700}.topic-switcher a{padding:4px 0}
 
 /* Article pages: reduce the title banner and keep the full TOC readable. */
-.post-layout .post-toc-col>.sidebar{box-sizing:border-box;position:sticky;top:1.25rem;transform:translateX(-2rem);width:calc(100% + 1rem);padding:1.25rem 0;z-index:2}
+.post-layout .post-toc-col>.sidebar{box-sizing:border-box;position:sticky;top:1.25rem;transform:translateX(-1rem);width:calc(100% + 1rem);padding:1.25rem 0;z-index:2}
 .post-layout .post-toc-col #toc-body{max-height:calc(100vh - 6rem)}
 .post-layout .post-toc-col #toc .toc-list-item{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.45}
 .post-layout .post-toc-col #toc .tocbot-link{display:block;max-width:100%;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.45;padding:.1rem 0}
