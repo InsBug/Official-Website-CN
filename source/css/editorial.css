@@ -23,10 +23,7 @@
 @media(max-width:767px){.journal-heading p{font-size:15px}}
 
 .journal-main{min-width:0}
-.journal-featured{margin:0 0 36px;padding:20px 24px 22px;border-left:3px solid #428b9e;background:rgba(125,140,160,.055)}
-.journal-featured-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
-.journal-featured-label{font-size:11px;font-weight:700;letter-spacing:.1em;color:#428b9e}
-.journal-featured h2{font-size:22px;line-height:1.55;margin:0 0 10px;font-weight:650}
-.journal-featured h2 a{color:var(--text-color)}
-.journal-featured p{font-size:14px;line-height:1.85;color:var(--journal-muted);margin:0 0 14px;max-width:760px}
-@media(max-width:767px){.journal-featured{padding:18px 16px;margin-bottom:28px}.journal-featured h2{font-size:18px}}
+.journal-tags{display:flex;flex-wrap:wrap;gap:8px}
+.journal-tag{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--journal-line);border-radius:3px;font-size:11px;line-height:1.4;color:var(--journal-muted)}
+.journal-tag span{font-size:10px;color:var(--journal-muted);font-variant-numeric:tabular-nums}
+.journal-tag:hover{border-color:#428b9e;color:#428b9e}

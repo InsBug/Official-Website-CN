@@ -4,31 +4,18 @@ page.banner_img = theme.index.banner_img
 page.banner_img_height = 34
 page.banner_mask_alpha = theme.index.banner_mask_alpha
 const allPosts = site.posts.toArray()
-const featuredPost = allPosts.find(post => post.slug === 'ai-pentesting-overrated-coding-agent-baselines')
-const firstPage = !page.current || Number(page.current) === 1
-const featuredCategory = featuredPost && featuredPost.categories.toArray()[0]
+const popularTags = site.tags.toArray()
+  .filter(tag => tag.length > 1)
+  .sort((a, b) => b.length - a.length)
+  .slice(0, 12)
 %>
 <div class="journal">
   <div class="journal-heading"><div><span class="journal-eyebrow">INSBUG / FIELD NOTES</span><p>聚焦软件安全、漏洞研究、产品评测与 AI 安全实践，分享可复现的技术分析和工程经验。</p></div><a class="journal-archive" href="<%= url_for('/archives/') %>">全部 <%= site.posts.length %> 篇文章 ↗</a></div>
   <div class="journal-grid">
     <div class="journal-main">
-      <% if (featuredPost && firstPage) { %>
-      <article class="journal-featured" aria-label="本期精选">
-        <div class="journal-featured-head">
-          <span class="journal-featured-label">本期精选</span>
-          <div class="journal-meta"><time datetime="<%= date(featuredPost.date, 'YYYY-MM-DD') %>"><%= date(featuredPost.date, 'YYYY.MM.DD') %></time><% if(featuredCategory) { %><a href="<%= url_for(featuredCategory.path) %>"><%= featuredCategory.name %></a><% } %></div>
-        </div>
-        <h2><a href="<%= url_for(featuredPost.path) %>"><%= featuredPost.title %></a></h2>
-        <p>对比通用编码 Agent 与专用渗透测试系统，拆解模型能力、运行预算和安全 Harness 分别带来的效果。</p>
-        <a class="journal-read" href="<%= url_for(featuredPost.path) %>" aria-label="阅读全文：<%= featuredPost.title %>">阅读全文 <span aria-hidden="true">→</span></a>
-      </article>
-      <% } %>
       <section aria-label="最新文章">
         <div class="journal-section-label">最新文章 <span>按发布时间排列</span></div>
-        <% page.posts.each(function(post) {
-          if (featuredPost && firstPage && post.slug === featuredPost.slug) return;
-          const category = post.categories.toArray()[0];
-        %>
+        <% page.posts.each(function(post) { const category = post.categories.toArray()[0]; %>
         <article class="journal-post">
           <div class="journal-meta"><time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY.MM.DD') %></time><% if(category) { %><a href="<%= url_for(category.path) %>"><%= category.name %></a><% } %></div>
           <h2><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
@@ -40,8 +27,9 @@ const featuredCategory = featuredPost && featuredPost.categories.toArray()[0]
       </section>
     </div>
     <aside class="journal-sidebar" aria-label="专题与精选">
-      <section><h2>探索专题</h2><% for(const [key, topic] of Object.entries(site.data.topics)) { %><a class="journal-topic" href="<%= url_for('/' + key + '/') %>"><strong><%= topic.title %><span>↗</span></strong><small><%= topic.teaser %></small></a><% } %></section>
       <section><h2>精选阅读</h2><% for(const slug of ['static-source-code-security-scanner-evaluation-summary', 'xbow-intelligent-vulnerability-mining-construction', 'beyond-ai-security-security-business-partner']) { const post = allPosts.find(p => p.slug === slug); if(!post) continue; %><a class="journal-pick" href="<%= url_for(post.path) %>"><%= post.title %><span>→</span></a><% } %></section>
+      <section><h2>探索专题</h2><% for(const [key, topic] of Object.entries(site.data.topics)) { %><a class="journal-topic" href="<%= url_for('/' + key + '/') %>"><strong><%= topic.title %><span>↗</span></strong><small><%= topic.teaser %></small></a><% } %></section>
+      <section><h2>标签</h2><div class="journal-tags"><% for(const tag of popularTags) { %><a class="journal-tag" href="<%= url_for(tag.path) %>"><%= tag.name %><span><%= tag.length %></span></a><% } %></div></section>
       <section class="journal-about"><h2>洞源实验室</h2><p>从安全的本源出发，分享可核验的研究成果与真实的工程经验。</p><a href="<%= url_for('/about/') %>">关于我们 ↗</a></section>
     </aside>
   </div>
