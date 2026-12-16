@@ -9,3 +9,10 @@
 @media(max-width:767px){.journal-grid{grid-template-columns:1fr}.journal-heading{display:block;padding-bottom:22px;margin-bottom:24px}.journal-archive,.topic-count{display:inline-block;margin-top:16px}.journal-heading h1{font-size:25px}.journal-post{padding:23px 0}.journal-post h2{font-size:19px}.journal-sidebar{margin-top:16px}.topic-row{grid-template-columns:1fr 16px;gap:6px}.topic-row time{grid-column:1/-1}.topic-row h3{font-size:15px}.topic-nav{gap:8px}.topic-nav a{font-size:12px;padding:8px 10px}}
 
 .topic-switcher{display:flex;flex-wrap:wrap;gap:20px;border-bottom:1px solid var(--journal-line);padding-bottom:16px;margin-bottom:24px;font-size:13px}.topic-switcher a[aria-current="page"]{color:#428b9e;font-weight:700}.topic-switcher a{padding:4px 0}
+
+/* Article pages: reduce the title banner and keep the full TOC readable. */
+.post-layout .post-toc-col>.sidebar{box-sizing:border-box;position:sticky;top:1.25rem;transform:translateX(-2rem);width:calc(100% + 1rem);padding:1.25rem 0;z-index:2}
+.post-layout .post-toc-col #toc-body{max-height:calc(100vh - 6rem)}
+.post-layout .post-toc-col .toc-list-item{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
+.post-layout .post-toc-col .tocbot-link{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.45;padding:.1rem 0}
+@media(max-width:767px){body:has(.post-layout) .header-inner{height:min(38vh,320px)!important}}
