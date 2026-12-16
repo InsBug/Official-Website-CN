@@ -10,7 +10,7 @@ const popularTags = site.tags.toArray()
   .slice(0, 12)
 %>
 <div class="journal">
-  <div class="journal-heading"><div><span class="journal-eyebrow">INSBUG / FIELD NOTES</span><p>聚焦软件安全、漏洞研究、产品评测与 AI 安全实践，分享可复现的技术分析和工程经验。</p></div><a class="journal-archive" href="<%= url_for('/archives/') %>">全部 <%= site.posts.length %> 篇文章 ↗</a></div>
+  <div class="journal-heading"><div><span class="journal-eyebrow">INSBUG / FIELD NOTES</span><p>记录软件安全、漏洞研究、产品测评与 AI 安全实践。</p></div><a class="journal-archive" href="<%= url_for('/archives/') %>">全部 <%= site.posts.length %> 篇文章 ↗</a></div>
   <div class="journal-grid">
     <div class="journal-main">
       <section aria-label="最新文章">
